@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YOUR NAME — Resume</title>
+  <meta name="description" content="Resume/CV of YOUR NAME: data science, analytics, and software projects, experience, education, and contact." />
+
+  <!-- Open Graph / Twitter for richer sharing -->
+  <meta property="og:title" content="YOUR NAME — Resume" />
+  <meta property="og:description" content="Resume/CV: data science, analytics, and software projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-username.github.io/" />
+  <meta property="og:image" content="https://your-username.github.io/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💼</text></svg>">
+
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #111319;
+      --muted: #aab2c0;
+      --text: #e8eefc;
+      --brand: #7aa2ff; /* accent */
+      --pill: rgba(122, 162, 255, 0.12);
+      --ring: rgba(122, 162, 255, 0.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fb;
+        --card: #ffffff;
+        --muted: #5a687a;
+        --text: #0f172a;
+        --brand: #3358ff;
+        --pill: rgba(51, 88, 255, 0.08);
+        --ring: rgba(51, 88, 255, 0.18);
+        --shadow: 0 8px 24px rgba(0,0,0,.08);
+      }
+    }
+
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(122,162,255,.14), transparent 40%),
+                  radial-gradient(800px 500px at -10% 20%, rgba(128,255,219,.12), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 24px; }
+    header { display:flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+    .avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); border: 2px solid var(--ring); }
+
+    .title { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: clamp(16px, 2vw, 18px); }
+
+    .actions { margin-top: 12px; display:flex; gap: 12px; flex-wrap: wrap; }
+    .btn { border: 1px solid transparent; background: var(--brand); color: white; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 600; box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .2s ease; }
+    .btn.secondary { background: transparent; color: var(--brand); border-color: var(--ring); backdrop-filter: blur(6px); }
+    .btn:hover { transform: translateY(-1.5px); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
+
+    .grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 18px; margin-top: 24px; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+    section { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.02)), var(--card); border: 1px solid rgba(122,162,255,.12);
+      border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+    section h2 { margin: 2px 0 12px; font-size: 18px; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+
+    .item { padding: 12px; border-radius: 14px; transition: background .2s ease, border-color .2s ease; border: 1px dashed transparent; }
+    .item:hover { background: rgba(122,162,255,.06); border-color: var(--ring); }
+
+    .row { display:flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .role { font-weight: 700; font-size: 16px; }
+    .org { color: var(--muted); font-weight: 600; }
+    .date { color: var(--muted); font-size: 14px; }
+    .bullets { margin: 8px 0 0 0; padding-left: 18px; }
+    .bullets li { margin: 6px 0; }
+
+    .pill { display:inline-flex; align-items:center; gap:6px; padding: 6px 10px; border-radius: 999px; background: var(--pill); color: var(--brand); font-weight: 650; border: 1px solid var(--ring); }
+    .stack { display:flex; flex-wrap: wrap; gap: 8px; }
+
+    .project { display:grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+    .project a { text-decoration: none; font-weight: 700; }
+    .project .meta { color: var(--muted); font-size: 14px; }
+
+    .footer { margin: 24px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* Print-friendly (1–2 pages) */
+    @media print {
+      body { background: white; color: #111; }
+      section, .btn, .footer { box-shadow: none !important; }
+      .btn, .actions { display:none; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .container { padding: 0; }
+    }
+  </style>
+
+  <!-- Structured data for rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "YOUR NAME",
+    "url": "https://your-username.github.io/",
+    "jobTitle": "Data Scientist | Analytics Engineer",
+    "sameAs": [
+      "https://www.linkedin.com/in/your-handle",
+      "https://github.com/your-username",
+      "mailto:you@example.com"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img class="avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200&auto=format&fit=crop" alt="Portrait of YOUR NAME" />
+      <div>
+        <h1 class="title">YOUR NAME</h1>
+        <p class="subtitle">Data Scientist · Analytics Engineer · ML & BI | Turning messy data into clear, actionable products</p>
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Download PDF</a>
+          <a class="btn secondary" href="mailto:you@example.com">Email</a>
+          <a class="btn secondary" href="https://github.com/your-username" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT COLUMN -->
+      <section>
+        <h2>Experience</h2>
+
+        <div class="item">
+          <div class="row">
+            <div>
+              <div class="role">Senior Data Scientist</div>
+              <div class="org">Abbott Laboratories · Chicago, IL</div>
+            </div>
+            <div class="date">2023 — Present</div>
+          </div>
+          <ul class="bullets">
+            <li>Led end‑to‑end development of an <b>ML risk‑scoring service</b> (FastAPI + Docker + Azure) used by 200+ internal users, reducing manual review by <b>41%</b>.</li>
+            <li>Built <b>Modern BI stack</b> (dbt + BigQuery + Power BI) with SLAs and tests; improved freshness from daily to hourly and boosted dashboard adoption by <b>3×</b>.</li>
+            <li>Productionized <b>time‑series forecasting</b> (SARIMAX/Prophet) for demand planning; cut stockouts by <b>12%</b>.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="row">
+            <div>
+              <div class="role">Analytics Engineer</div>
+              <div class="org">Company · City</div>
+            </div>
+            <div class="date">2021 — 2023</div>
+          </div>
+          <ul class="bullets">
+            <li>Modeled core metrics with <b>Kimball</b> and <b>dimensional design</b>; reduced ad‑hoc SQL by 60%.</li>
+            <li>Shipped a <b>self‑serve data catalog</b> and governed semantic layer; decreased duplicated dashboards by 35%.</li>
+            <li>Created <b>feature store</b> POCs with Feast; unified features across batch and real‑time scoring.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="row">
+            <div>
+              <div class="role">Data Analyst</div>
+              <div class="org">Company · City</div>
+            </div>
+            <div class="date">2019 — 2021</div>
+          </div>
+          <ul class="bullets">
+            <li>Authored 50+ analyses in <b>Python</b>/<b>SQL</b>; automated recurring reporting with Airflow.</li>
+            <li>Partnered with product & ops to define KPIs; lowered customer churn <b>by 7pp</b>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section>
+        <h2>Contact & Quick Facts</h2>
+        <div class="stack" style="margin-bottom:10px;">
+          <span class="pill">Anaheim, CA</span>
+          <span class="pill">US Work Authorized</span>
+          <span class="pill">Open to Remote</span>
+        </div>
+        <div class="stack">
+          <a class="pill" href="mailto:you@example.com">you@example.com</a>
+          <a class="pill" href="https://github.com/your-username" target="_blank" rel="noreferrer">github.com/your-username</a>
+          <a class="pill" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noreferrer">linkedin.com/in/your-handle</a>
+          <a class="pill" href="tel:+17145551234">+1 (714) 555‑1234</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div class="item project">
+          <div>
+            <a href="https://github.com/your-username/fda-deficiency-rag" target="_blank" rel="noreferrer">FDA Deficiency Letter Classifier (RAG)</a>
+            <div class="meta">LangChain · FastAPI · Qdrant · Docker · Azure OpenAI</div>
+            <ul class="bullets">
+              <li>Ingests FDA letters, extracts Q&A, and classifies question types with structured LLM output.</li>
+              <li>Benchmarked on 1,000 docs; achieved <b>F1 0.82</b>. Live demo served via GitHub Pages + backend API.</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">Docker</span>
+          </div>
+        </div>
+
+        <div class="item project">
+          <div>
+            <a href="https://your-username.github.io/ts-forecasting-playbook/" target="_blank" rel="noreferrer">Time‑Series Forecasting Playbook</a>
+            <div class="meta">ARIMA · SARIMAX · Prophet · Cross‑validation</div>
+            <ul class="bullets">
+              <li>Interactive notes and examples for demand forecasting; includes residual diagnostics and MAPE.
+              </li>
+            </ul>
+          </div>
+          <div class="stack">
+            <span class="pill">statsmodels</span><span class="pill">Prophet</span><span class="pill">Pandas</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <div class="stack" style="margin-bottom:8px;">
+          <span class="pill">Python</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Power BI</span>
+          <span class="pill">Pandas</span>
+          <span class="pill">Scikit‑learn</span>
+          <span class="pill">Statsmodels</span>
+          <span class="pill">Azure</span>
+          <span class="pill">Docker</span>
+          <span class="pill">FastAPI</span>
+          <span class="pill">Airflow</span>
+          <span class="pill">Git</span>
+          <span class="pill">dbt</span>
+        </div>
+        <div class="stack">
+          <span class="pill">Feature Stores</span>
+          <span class="pill">RAG</span>
+          <span class="pill">MLOps</span>
+          <span class="pill">Data Modeling</span>
+          <span class="pill">A/B Testing</span>
+          <span class="pill">Time‑Series</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="item">
+          <div class="row">
+            <div>
+              <div class="role">M.S. in Data Science</div>
+              <div class="org">University of Pittsburgh</div>
+            </div>
+            <div class="date">2024 — 2026</div>
+          </div>
+          <ul class="bullets">
+            <li>Applied Predictive Modeling, Time‑Series, ML Systems, Data Engineering.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row">
+            <div>
+              <div class="role">B.S. in [Major]</div>
+              <div class="org">[University]</div>
+            </div>
+            <div class="date">201x — 201x</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Awards & Certifications</h2>
+        <ul class="bullets" style="margin:0;">
+          <li>Award — Organization — 2024</li>
+          <li>Certification — Provider — 2023</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Publications & Talks</h2>
+        <ul class="bullets" style="margin:0;">
+          <li><b>Title of Talk</b>, Conference 2024 — <a href="#">slides</a></li>
+          <li><b>Paper Title</b>, Journal/Preprint 2023 — <a href="#">doi/arXiv</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="footer">© <span id="year"></span> YOUR NAME · Built with vanilla HTML/CSS · Printable · Deployed on GitHub Pages</p>
+  </div>
+
+  <script>
+    // Update year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
